@@ -11,7 +11,7 @@
       class="flex flex-col justify-between row-span-2 bg-emerald-300 items-center py-4"
     >
       <h1 class="text-2xl font-bold px-6">Calculadora de Investimentos</h1>
-      <form class="w-full flex flex-col gap-4 px-4 py-2">
+      <form id="investment-form" class="w-full flex flex-col gap-4 px-4 py-2">
         <div class="flex w-full flex-col gap-2">
           <label class="text-gray-700 font-bold" for="initial-investment"
             >Investimento Inicial</label
@@ -26,8 +26,9 @@
             <input
               placeholder="0,00"
               class="w-5/6 bg-white rounded-r-md px-2"
-              type="text"
+              type="Number"
               id="initial-investment"
+              required
             />
           </div>
         </div>
@@ -46,7 +47,7 @@
             <input
               class="w-5/6 bg-white rounded-r-md px-2"
               placeholder="0,00"
-              type="text"
+              type="Number"
               id="additional-investments"
             />
           </div>
@@ -58,10 +59,12 @@
             <input
               class="w-5/6 bg-white rounded-l-md border-r-1 px-2"
               placeholder="0"
-              type="text"
+              type="Number"
               id="dead-line"
+              required
             />
             <select
+              id="period-dead-line"
               class="w-1/2 bg-white rounded-r-md text-center hover:bg-emerald-900 hover:text-white transition duration-300 ease-in-out"
             >
               <option value="monthly">Mensal</option>
@@ -83,12 +86,14 @@
               disabled
             />
             <input
+              id="profitability"
               class="w-1/2 bg-white border-r-1 px-2"
               placeholder="0"
-              type="text"
-              disabled
+              type="Number"
+              required
             />
             <select
+              id="period-profitability"
               class="w-1/2 bg-white rounded-r-md text-center hover:bg-emerald-900 hover:text-white transition duration-300 ease-in-out"
             >
               <option value="monthly">Mensal</option>
@@ -117,8 +122,9 @@
             <input
               placeholder="0"
               class="w-5/6 bg-white rounded-r-md px-2"
-              type="text"
+              type="Number"
               id="taxes"
+              required
             />
           </div>
         </div>
@@ -126,11 +132,14 @@
 
       <div class="flex w-full gap-2 px-4">
         <button
+          id="calculate-results"
+          form="investment-form"
           class="w-1/2 bg-emerald-900 text-white font-semibold hover:bg-emerald-500 hover:text-black transition duration-300 ease-in-out py-2 rounded-md"
         >
           Calcular
         </button>
         <button
+          form="investment-form"
           class="w-1/2 font-semibold hover:bg-emerald-500 hover:text-white transition duration-300 ease-in-out py-2 rounded-md"
         >
           Limpar
@@ -140,5 +149,6 @@
     <main class="row-span-2 row-span-2">
       <p>Resultados</p>
     </main>
+    <script type="module" src="main.js"></script>
   </body>
 </html>
