@@ -10,19 +10,19 @@ export function generateReturnsArray(
   returnRate = 0,
   returnTimeFrame = "monthly",
 ) {
-  if (!Number.isFinite(startingAmount) || startingAmount < 0) {
+  if (startingAmount <= 0) {
     throw new Error("Valor inicial inválido");
   }
 
-  if (!Number.isFinite(timeHorizon) || timeHorizon <= 0) {
+  if (timeHorizon <= 0) {
     throw new Error("Prazo inválido");
   }
 
-  if (!Number.isFinite(monthlyContribution) || monthlyContribution < 0) {
+  if (monthlyContribution < 0) {
     throw new Error("Aporte mensal inválido");
   }
 
-  if (!Number.isFinite(returnRate) || returnRate <= -100) {
+  if (returnRate <= -100) {
     throw new Error("Rentabilidade inválida");
   }
 

@@ -1,23 +1,84 @@
 import { generateReturnsArray } from "./investimentGoals.js";
+const form = document.getElementById("investment-form");
+
+function clearFields() {
+  form["initial-investment"].value = "";
+  form["additional-investments"].value = "";
+  form["profitability"].value = "";
+  form["taxes"].value = "";
+  form["dead-line"].value = "";
+
+  const fieldError = document.querySelectorAll(".error");
+
+  fieldError.forEach((field) => {
+    const grandpa = field.parentElement;
+    if (field.classList.contains("error")) {
+      grandpa.lastElementChild.remove();
+      field.classList.remove("error");
+    }
+  });
+}
+
+function validateInput(event) {
+  if (event.target.value === "") {
+    return;
+  }
+
+  const { parentElement } = event.target;
+  const grandparentElement = event.target.parentElement.parentElement;
+  const inputValue = Number(event.target.value.replace(",", "."));
+
+  if (
+    (!parentElement.classList.contains("error") && isNaN(inputValue)) ||
+    Number(inputValue) <= 0
+  ) {
+    const p = document.createElement("p");
+    p.classList.add("error-message");
+    p.textContent = "insira um valor numérico maior que zero";
+
+    parentElement.classList.add("error");
+    grandparentElement.appendChild(p);
+    return false;
+  } else if (
+    parentElement.classList.contains("error") &&
+    !isNaN(inputValue) &&
+    Number(inputValue) > 0
+  ) {
+    parentElement.classList.remove("error");
+    grandparentElement.lastChild.remove();
+  }
+}
+
+for (const formElement of form.elements) {
+  if (formElement.tagName === "INPUT" && formElement.type === "number") {
+    formElement.addEventListener("blur", validateInput);
+  }
+}
 
 function renderProgression() {
   const initialValue = Number(
-    document.getElementById("initial-investment").value,
+    document.getElementById("initial-investment").value.replace(",", "."),
   );
 
   const additionalInvestment = Number(
-    document.getElementById("additional-investments").value,
+    document.getElementById("additional-investments").value.replace(",", "."),
   );
 
-  const returnTimeFrame = Number(document.getElementById("dead-line").value);
+  const returnTimeFrame = Number(
+    document.getElementById("dead-line").value.replace(",", ""),
+  );
 
   const periodDeadLine = document.getElementById("period-dead-line").value;
 
-  const profitability = Number(document.getElementById("profitability").value);
+  const profitability = Number(
+    document.getElementById("profitability").value.replace(",", "."),
+  );
 
   const timePeriod = document.getElementById("period-profitability").value;
 
-  const taxes = Number(document.getElementById("taxes").value);
+  const taxes = Number(
+    document.getElementById("taxes").value.replace(",", "."),
+  );
 
   try {
     const returnsArray = generateReturnsArray(
@@ -31,15 +92,21 @@ function renderProgression() {
 
     console.log(returnsArray);
   } catch (error) {
-    console.error("Erro ao gerar projeção:", error.message);
+    console.error("Erro ao gerar projeção:", error);
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const btnCalculate = document.getElementById("calculate-results");
+  const btn_calculate = document.getElementById("calculate-results");
+  const btn_clear = document.getElementById("clear-fields");
 
-  btnCalculate.addEventListener("click", (event) => {
+  btn_calculate.addEventListener("click", (event) => {
     event.preventDefault();
     renderProgression();
+  });
+
+  btn_clear.addEventListener("click", (event) => {
+    event.preventDefault();
+    clearFields();
   });
 });
