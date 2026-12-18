@@ -1,5 +1,26 @@
 import { generateReturnsArray } from "./investimentGoals.js";
+import { Chart, elements } from "chart.js/auto";
+
 const form = document.getElementById("investment-form");
+const progressionChart = document.getElementById("progression");
+const finalMoneyChart = document.getElementById("final-money-distribution");
+
+let progressionReferenceChart = {};
+let doughnutReferenceChart = {};
+
+function isObjectEmpty(obj) {
+  return Object.keys(obj).length === 0;
+}
+
+function resetCharts() {
+  if (
+    !isObjectEmpty(progressionReferenceChart) &&
+    !isObjectEmpty(doughnutReferenceChart)
+  ) {
+    doughnutReferenceChart.destroy();
+    progressionReferenceChart.destroy();
+  }
+}
 
 function clearFields() {
   form["initial-investment"].value = "";
@@ -17,6 +38,12 @@ function clearFields() {
       field.classList.remove("error");
     }
   });
+
+  resetCharts();
+}
+
+function formatCurrency(value) {
+  return Number(value.toFixed(2));
 }
 
 function validateInput(event) {
@@ -90,7 +117,70 @@ function renderProgression() {
       timePeriod,
     );
 
-    console.log(returnsArray);
+    const finalInvestimentObject = returnsArray[returnsArray.length - 1];
+
+    resetCharts();
+
+    progressionReferenceChart = new Chart(finalMoneyChart, {
+      type: "doughnut",
+      data: {
+        labels: ["Total Investido", "Retorno", "Imposto"],
+
+        datasets: [
+          {
+            data: [
+              formatCurrency(finalInvestimentObject.investedAmount),
+              formatCurrency(
+                finalInvestimentObject.totalAmount * (1 - taxes / 100),
+              ),
+              formatCurrency(
+                finalInvestimentObject.totalInterestReturns * (taxes / 100),
+              ),
+            ],
+            backgroundColor: [
+              "rgb(255, 99, 132)",
+              "rgb(54, 162, 235)",
+              "rgb(255, 205, 86)",
+            ],
+            hoverOffset: 4,
+          },
+        ],
+      },
+    });
+
+    doughnutReferenceChart = new Chart(progressionChart, {
+      type: "bar",
+      data: {
+        labels: returnsArray.map((investmentObject) => investmentObject.month),
+        datasets: [
+          {
+            label: "Total Investido",
+            data: returnsArray.map((investmentObject) =>
+              formatCurrency(investmentObject.investedAmount),
+            ),
+            backgroundColor: "rgb(255, 99, 132)",
+          },
+          {
+            label: "Retorno do Investimento",
+            data: returnsArray.map((returnObject) =>
+              formatCurrency(returnObject.totalInterestReturns),
+            ),
+            backgroundColor: "rgb(54, 162, 235)",
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            stacked: true,
+          },
+          y: {
+            stacked: true,
+          },
+        },
+      },
+    });
   } catch (error) {
     console.error("Erro ao gerar projeção:", error);
   }

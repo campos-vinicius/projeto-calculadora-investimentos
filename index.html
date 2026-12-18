@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="style.css" rel="stylesheet" />
   </head>
-  <body class="grid grid-cols-3 grid-rows-2 h-screen w-screen">
+  <body class="grid grid-cols-3 grid-rows-2 h-[100dvh]">
     <!-- sessão formulário -->
     <aside
       class="flex flex-col justify-between row-span-2 bg-emerald-300 items-center py-4"
@@ -147,9 +147,24 @@
         </button>
       </div>
     </aside>
-    <main class="row-span-2 row-span-2">
-      <p>Resultados</p>
+    <main class="h-full">
+      <section id="charts-container">
+        <div class="h-[36dvh]">
+          <p>Resultado Final</p>
+          <canvas id="final-money-distribution"></canvas>
+        </div>
+        <div class="h-[56dvh]">
+          <p>Progressão</p>
+          <canvas id="progression"></canvas>
+        </div>
+      </section>
     </main>
     <script type="module" src="main.js"></script>
+
+    <div>
+      <canvas id="myChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </body>
 </html>

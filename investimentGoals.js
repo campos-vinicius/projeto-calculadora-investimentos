@@ -22,7 +22,7 @@ export function generateReturnsArray(
     throw new Error("Aporte mensal inválido");
   }
 
-  if (returnRate <= -100) {
+  if (returnRate <= 0 || returnRate > 100) {
     throw new Error("Rentabilidade inválida");
   }
 
@@ -49,19 +49,17 @@ export function generateReturnsArray(
     timeReference <= finalTimeHorizon;
     timeReference++
   ) {
-    const previousAmount = returnsArray[timeReference - 1].totalAmount;
-
-    const monthlyInterest = previousAmount * (finalReturnRate - 1);
-
-    const totalAmount = previousAmount + monthlyInterest + monthlyContribution;
-
+    const totalAmount =
+      returnsArray[timeReference - 1].totalAmount * finalReturnRate +
+      monthlyContribution;
+    const interestReturns =
+      returnsArray[timeReference - 1].totalAmount * (finalReturnRate - 1);
     const investedAmount = startingAmount + monthlyContribution * timeReference;
-
     const totalInterestReturns = totalAmount - investedAmount;
 
     returnsArray.push({
       investedAmount,
-      monthlyInterest,
+      interestReturns,
       totalInterestReturns,
       month: timeReference,
       totalAmount,
