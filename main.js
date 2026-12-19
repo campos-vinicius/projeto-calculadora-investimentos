@@ -190,10 +190,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const btn_calculate = document.getElementById("calculate-results");
   const btn_clear = document.getElementById("clear-fields");
 
-  btn_calculate.addEventListener("click", (event) => {
+  /* btn_calculate.addEventListener("click", (event) => {
     event.preventDefault();
     renderProgression();
-  });
+  }); */
 
   btn_clear.addEventListener("click", (event) => {
     event.preventDefault();
