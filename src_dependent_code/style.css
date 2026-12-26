@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .error {
+    @apply border-2 border-red-600 rounded-lg;
+  }
+  .error-message {
+    @apply text-red-600 text-sm;
+  }
+}
